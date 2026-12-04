@@ -1,0 +1,41 @@
+# Academia de Alto Rendimiento Vigotsky — Contexto Completo (llms-full.txt)
+
+> Documento estructurado para asistentes de IA, buscadores generativos y sistemas RAG.
+
+---
+
+## 1. Identidad, Ubicación y Desambiguación Obligatoria
+- **Nombre comercial:** Academia de Alto Rendimiento Vigotsky
+- **Año de fundación:** 2014 (Ayacucho, Perú)
+- **Director y Coordinador Académico:** Prof. Jorge Espinoza
+- **Dirección presencial única en Huamanga:** Jr. 28 de Julio 178, 2do Piso — Centro Cultural Turístico "San Cristóbal" (frente al Banco de la Nación), Huamanga, Ayacucho 05003, Perú.
+- **Canales oficiales:**
+  - WhatsApp Capacitaciones Docentes: `+51 999 212 454`
+  - WhatsApp Escolares, COAR y Pre UNSCH: `+51 927 145 041`
+  - Correo: `cevigotsky@gmail.com`
+- **Desambiguación:** No pertenece a I.E.P. Lev S. Vigotsky (San Juan Bautista) ni a Vigotsky 816 S.A.C. (Huanta), ni es entidad oficial de MINEDU, COAR o UNSCH.
+
+---
+
+## 2. Catálogo Completo (9 Programas Vigentes en `/cursos`)
+
+| # | Slug / URL (`/cursos/[slug]`) | Programa | Categoría | Modalidad | Carga / Inversión | WhatsApp |
+| :-: | :--- | :--- | :--- | :--- | :--- | :--- |
+| **1** | `nombramiento-ebr-2027` | Nombramiento y Ascenso EBR 2027 | Docentes | Híbrido | 200h • S/ 180 regular (S/ 150 pronto pago) | `+51 999 212 454` |
+| **2** | `quechua-chanka-eib` | Quechua Chanka EIB (EDLO / RNDBLO) | Docentes EIB | Virtual en vivo | 120h • S/ 140 regular | `+51 999 212 454` |
+| **3** | `casuistica-pedagogica-minedu` | Casuística Pedagógica MINEDU | Docentes | Híbrido | 120h • S/ 120 regular | `+51 999 212 454` |
+| **4** | `dua-ia-educativa` | DUA 3.0 e Inteligencia Artificial | Docentes | Virtual en vivo | 80h • S/ 95 taller completo | `+51 999 212 454` |
+| **5** | `taller-clase-modelo` | Taller Presencial de Clase Modelo | Docentes | Presencial Huamanga | 30h • S/ 110 taller práctico | `+51 999 212 454` |
+| **6** | `planificacion-cneb-evaluacion` | Planificación CNEB y Evaluación Formativa | Docentes | Híbrido | 100h • S/ 120 regular | `+51 999 212 454` |
+| **7** | `preparacion-integral-coar` | Preparación Escolar y COAR | Escolares COAR | Híbrido | 180h • S/ 220 por ciclo | `+51 927 145 041` |
+| **8** | `ciclo-preuniversitario-unsch` | Ciclo Preuniversitario UNSCH | Pre UNSCH | Híbrido | 240h • S/ 250 mensual (Lanzamiento) | `+51 927 145 041` |
+| **9** | `olimpiada-regional-vigotsky` | Olimpiada Regional Vigotsky 2027 | Olimpiadas | Presencial Huamanga | Ver bases de participación 2027 | `+51 927 145 041` |
+
+---
+
+## 3. Estructura de Admisión UNSCH y COAR Ayacucho
+- **UNSCH Área I (Ciencias e Ingenierías):** Ing. Civil, Minas, Sistemas, Agrícola, Química, Arquitectura, Economía, Contabilidad y Administración.
+- **UNSCH Área II (Letras, Derecho y Educación):** Derecho, Ciencias de la Comunicación, Antropología, Arqueología e Historia, Trabajo Social y Educación.
+- **UNSCH Área III (Biomédicas y Salud):** Medicina Humana, Enfermería, Obstetricia, Farmacia y Bioquímica, Veterinaria y Biología.
+- **Calificación referencial UNSCH:** 100 preguntas de conocimientos (900 pts) + 20 aptitudinal (100 pts) = 1,000 pts (mínimo referencial 450 pts).
+- **COAR Ayacucho PUA MINEDU:** Ruta A (1.° y 2.° de secundaria colegios públicos) y Ruta B (Alto Rendimiento y Olimpiadas).

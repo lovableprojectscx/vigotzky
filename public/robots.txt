@@ -1,0 +1,103 @@
+# robots.txt — Academia de Alto Rendimiento Vigotsky (vigotsky.pe)
+# Estrategia GEO 2026: Permitir indexación y citación en buscadores tradicionales e IA;
+# proteger rutas privadas, panel administrativo y aulas virtuales.
+
+# 1. Buscadores tradicionales (incluye Google AI Overviews vía Googlebot)
+User-agent: Googlebot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /aula/
+Disallow: /panel/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /aula/
+Disallow: /panel/
+
+User-agent: Applebot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /aula/
+
+# 2. Crawlers de Búsqueda y Citación IA en tiempo real
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /aula/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /aula/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /aula/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /aula/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /aula/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /aula/
+
+# 3. Grounding / Entrenamiento (web pública abierta para reforzar desambiguación)
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin
+Disallow: /aula/
+Disallow: /materiales-alumnos/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+Disallow: /aula/
+Disallow: /materiales-alumnos/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+Disallow: /aula/
+Disallow: /materiales-alumnos/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin
+Disallow: /aula/
+Disallow: /materiales-alumnos/
+
+# 4. Scraping masivo sin atribución directa en búsqueda
+User-agent: CCBot
+Disallow: /
+
+# 5. Regla general
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /aula/
+Disallow: /panel/
+Disallow: /materiales-alumnos/
+Disallow: /*?*utm_
+Disallow: /*?*fbclid=
+
+Sitemap: https://vigotsky.pe/sitemap.xml

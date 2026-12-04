@@ -1,0 +1,8 @@
+[functions.registrations-create]
+verify_jwt = false
+
+[functions.reclamaciones-create]
+verify_jwt = false
+
+[functions.cron-sla-15d]
+verify_jwt = false
