@@ -132,7 +132,7 @@ export function HomePage() {
               <div className="min-w-0">
                 <Link
                   to={pillar.to}
-                  className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2 font-display text-sm font-black shadow-sm transition-colors duration-200 sm:text-base lg:px-5 lg:py-2.5 lg:text-lg ${pillar.ctaClass}`}
+                  className={`inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 py-2 font-display text-[13px] font-black shadow-sm transition-colors duration-200 sm:gap-2 sm:px-4 sm:text-base lg:px-5 lg:py-2.5 lg:text-lg ${pillar.ctaClass}`}
                 >
                   {pillar.title}
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 motion-safe:group-hover/pillar:translate-x-1 lg:h-5 lg:w-5" />
