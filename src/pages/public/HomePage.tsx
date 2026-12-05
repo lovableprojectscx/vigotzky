@@ -168,6 +168,14 @@ export function HomePage() {
   }, [isPaused, heroSlides.length]);
 
   const currentSlide = heroSlides[activeSlide] ?? heroSlides[0];
+  const isLightSlide = currentSlide.id === 'unsch';
+
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent('vigotsky-hero-theme', { detail: isLightSlide ? 'light' : 'dark' }));
+    return () => {
+      window.dispatchEvent(new CustomEvent('vigotsky-hero-theme', { detail: 'light' }));
+    };
+  }, [isLightSlide]);
   const goPrev = () => setActiveSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
   const goNext = () => setActiveSlide((prev) => (prev + 1) % heroSlides.length);
 

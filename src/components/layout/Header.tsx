@@ -16,10 +16,20 @@ const MAIN_NAV = [
 export function Header() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [scrolledPastHero, setScrolledPastHero] = useState(false);
+  const [heroTheme, setHeroTheme] = useState<'dark' | 'light'>('dark');
   const { pathname } = useLocation();
   const { settings } = useSiteData();
   const isHome = pathname === '/';
   const isHomeHeroTop = isHome && !scrolledPastHero;
+
+  useEffect(() => {
+    const onHeroTheme = (e: Event) => {
+      const detail = (e as CustomEvent<'dark' | 'light'>).detail;
+      if (detail === 'dark' || detail === 'light') setHeroTheme(detail);
+    };
+    window.addEventListener('vigotsky-hero-theme', onHeroTheme);
+    return () => window.removeEventListener('vigotsky-hero-theme', onHeroTheme);
+  }, []);
 
   useEffect(() => {
     setDrawerOpen(false);
@@ -65,18 +75,16 @@ export function Header() {
         <Link
           to="/"
           aria-label="Inicio Academia Vigotsky"
-          className={`pointer-events-auto flex min-h-[44px] shrink-0 items-center ${
-            isHomeHeroTop
-              ? 'rounded-2xl bg-white/95 px-3 py-1.5 shadow-sm ring-1 ring-slate-200/70 backdrop-blur'
-              : 'py-1'
-          }`}
+          className="pointer-events-auto flex min-h-[44px] shrink-0 items-center py-1"
         >
           <img
-            src="/assets/logo_vigotsky_real.webp"
+            src={isHomeHeroTop && heroTheme === 'dark' ? '/assets/logo_vigotsky_dark.webp' : '/assets/logo_vigotsky_real.webp'}
             alt="Corporación Educativa Vigotsky"
             width={720}
             height={174}
-            className="h-7 w-auto object-contain sm:h-8"
+            className={`w-auto object-contain transition-opacity duration-300 ${
+              isHomeHeroTop ? 'h-8 sm:h-10 drop-shadow-[0_2px_8px_rgba(5,22,56,0.18)]' : 'h-7 sm:h-8'
+            }`}
           />
         </Link>
 
