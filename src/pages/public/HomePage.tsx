@@ -321,7 +321,7 @@ export function HomePage() {
 
         {/* Barra inferior de controles e indicadores de diapositivas */}
         <div className="relative z-20 mx-auto mt-6 flex w-full max-w-[1440px] items-center justify-between gap-4 px-6 md:px-16 lg:px-20">
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-0.5 sm:gap-1">
             {heroSlides.map((slide, idx) => (
               <button
                 key={slide.id}
@@ -329,7 +329,7 @@ export function HomePage() {
                 onClick={() => setActiveSlide(idx)}
                 aria-label={`Ir a diapositiva ${idx + 1}: ${slide.title}`}
                 aria-current={idx === activeSlide ? 'true' : undefined}
-                className="flex min-h-[44px] min-w-[28px] cursor-pointer items-center justify-center px-1"
+                className="flex min-h-[44px] min-w-[22px] cursor-pointer items-center justify-center px-0.5 sm:min-w-[28px] sm:px-1"
               >
                 <span
                   aria-hidden="true"
@@ -339,7 +339,7 @@ export function HomePage() {
                 />
               </button>
             ))}
-            <span className="ml-2 text-xs font-bold opacity-80">
+            <span className="ml-1.5 whitespace-nowrap text-xs font-bold opacity-80 sm:ml-2">
               0{activeSlide + 1} / 0{heroSlides.length}
             </span>
           </div>
