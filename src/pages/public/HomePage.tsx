@@ -112,76 +112,85 @@ export function HomePage() {
         jsonLd={orgJsonLd}
       />
 
-      {/* 3 Caminos Hero — Tarjetas con aire en móvil + 3 columnas edge-to-edge en desktop */}
-      <section className="grid grid-cols-1 gap-3.5 bg-white px-4 pb-5 pt-3 sm:gap-4 sm:px-6 md:min-h-[450px] md:grid-cols-3 md:gap-0 md:p-0 lg:min-h-[530px]">
-        {heroPillars.map((pillar) => (
-          <div
-            key={pillar.id}
-            className={`group/pillar relative flex min-h-[214px] flex-col justify-between overflow-hidden rounded-[24px] px-5 py-6 shadow-[0_12px_30px_rgba(5,22,56,0.08)] sm:min-h-[228px] sm:px-6 sm:py-7 md:min-h-[450px] md:rounded-none md:p-6 md:shadow-none lg:min-h-[530px] lg:p-9 ${pillar.bgClass}`}
-          >
-            <Link to={pillar.to} aria-hidden="true" tabIndex={-1} className="absolute inset-0 z-0" />
+      {/* 3 Caminos Hero — Bandas de ancho completo con corte diagonal editorial en móvil + 3 columnas en desktop */}
+      <section className="grid grid-cols-1 bg-[#F4F7FB] md:min-h-[450px] md:grid-cols-3 lg:min-h-[530px]">
+        {heroPillars.map((pillar, index) => {
+          const mobileDiagonalClass =
+            index === 0
+              ? 'pb-11 pt-7 [clip-path:polygon(0_0,100%_0,100%_calc(100%-22px),0_100%)] md:pb-6 md:pt-6 md:[clip-path:none]'
+              : index === 1
+                ? '-mt-[22px] pb-11 pt-11 [clip-path:polygon(0_22px,100%_0,100%_calc(100%-22px),0_100%)] md:mt-0 md:pb-6 md:pt-6 md:[clip-path:none]'
+                : '-mt-[22px] pb-8 pt-11 [clip-path:polygon(0_22px,100%_0,100%_100%,0_100%)] md:mt-0 md:pb-6 md:pt-6 md:[clip-path:none]';
 
-            <span
-              aria-hidden="true"
-              className={`pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 select-none whitespace-nowrap text-center font-display font-black uppercase tracking-tighter transition-colors duration-500 md:top-[29%] ${pillar.watermarkSize} ${pillar.watermarkClass}`}
+          return (
+            <div
+              key={pillar.id}
+              className={`group/pillar relative flex min-h-[246px] flex-col justify-between overflow-hidden px-5 sm:min-h-[260px] sm:px-7 md:min-h-[450px] md:p-6 lg:min-h-[530px] lg:p-9 ${mobileDiagonalClass} ${pillar.bgClass}`}
             >
-              {pillar.watermark}
-            </span>
+              <Link to={pillar.to} aria-hidden="true" tabIndex={-1} className="absolute inset-0 z-0" />
 
-            <div className="relative z-10 grid grid-cols-[1fr_132px] items-center gap-3 sm:grid-cols-[1fr_148px] sm:gap-4 md:flex md:h-full md:flex-col md:items-stretch md:justify-between md:gap-0">
-              <div className="min-w-0">
-                <Link
-                  to={pillar.to}
-                  className={`inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 py-2 font-display text-[13px] font-black shadow-sm transition-colors duration-200 sm:gap-2 sm:px-4 sm:text-base lg:px-5 lg:py-2.5 lg:text-lg ${pillar.ctaClass}`}
-                >
-                  {pillar.title}
-                  <ArrowRight className="h-4 w-4 transition-transform duration-300 motion-safe:group-hover/pillar:translate-x-1 lg:h-5 lg:w-5" />
-                </Link>
-              </div>
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 select-none whitespace-nowrap text-center font-display font-black uppercase tracking-tighter transition-colors duration-500 md:top-[29%] ${pillar.watermarkSize} ${pillar.watermarkClass}`}
+              >
+                {pillar.watermark}
+              </span>
 
-              <div className="relative row-span-2 flex h-[156px] w-[132px] items-end justify-center self-end sm:h-[168px] sm:w-[148px] md:row-span-1 md:my-3 md:h-[212px] md:w-[190px] md:self-center lg:my-4 lg:h-[268px] lg:w-[232px]">
-                <div
-                  aria-hidden="true"
-                  className={`absolute inset-x-1 bottom-0 h-[118px] rounded-[22px] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover/pillar:scale-[0.97] sm:h-[126px] md:inset-x-0 md:h-[164px] md:rounded-[24px] lg:h-[208px] lg:rounded-[28px] ${pillar.squircleClass}`}
-                />
-                <div className="relative z-10 flex h-full w-full items-end justify-center [clip-path:inset(-28px_-6px_0px_-6px_round_0px_0px_22px_22px)] md:[clip-path:inset(-56px_-18px_0px_-18px_round_0px_0px_24px_24px)] lg:[clip-path:inset(-72px_-26px_0px_-26px_round_0px_0px_28px_28px)]">
+              <div className="relative z-10 grid grid-cols-[1fr_138px] items-center gap-3 sm:grid-cols-[1fr_156px] sm:gap-4 md:flex md:h-full md:flex-col md:items-stretch md:justify-between md:gap-0">
+                <div className="min-w-0">
+                  <Link
+                    to={pillar.to}
+                    className={`inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 py-2 font-display text-[13px] font-black shadow-sm transition-colors duration-200 sm:gap-2 sm:px-4 sm:text-base lg:px-5 lg:py-2.5 lg:text-lg ${pillar.ctaClass}`}
+                  >
+                    {pillar.title}
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 motion-safe:group-hover/pillar:translate-x-1 lg:h-5 lg:w-5" />
+                  </Link>
+                </div>
+
+                <div className="relative row-span-2 flex h-[164px] w-[138px] items-end justify-center self-end sm:h-[178px] sm:w-[156px] md:row-span-1 md:my-3 md:h-[212px] md:w-[190px] md:self-center lg:my-4 lg:h-[268px] lg:w-[232px]">
+                  <div
+                    aria-hidden="true"
+                    className={`absolute inset-x-1 bottom-0 h-[124px] rounded-[22px] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover/pillar:scale-[0.97] sm:h-[134px] md:inset-x-0 md:h-[164px] md:rounded-[24px] lg:h-[208px] lg:rounded-[28px] ${pillar.squircleClass}`}
+                  />
+                  <div className="relative z-10 flex h-full w-full items-end justify-center [clip-path:inset(-28px_-6px_0px_-6px_round_0px_0px_22px_22px)] md:[clip-path:inset(-56px_-18px_0px_-18px_round_0px_0px_24px_24px)] lg:[clip-path:inset(-72px_-26px_0px_-26px_round_0px_0px_28px_28px)]">
+                    <img
+                      src={pillar.cutoutSrc}
+                      alt={pillar.cutoutAlt}
+                      width={pillar.cutoutW}
+                      height={pillar.cutoutH}
+                      fetchPriority="high"
+                      className="h-[154px] w-auto max-w-none origin-bottom object-contain object-bottom drop-shadow-md transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover/pillar:-translate-y-2 motion-safe:group-hover/pillar:scale-105 sm:h-[166px] md:h-[200px] lg:h-[258px]"
+                    />
+                  </div>
                   <img
-                    src={pillar.cutoutSrc}
-                    alt={pillar.cutoutAlt}
-                    width={pillar.cutoutW}
-                    height={pillar.cutoutH}
-                    fetchPriority="high"
-                    className="h-[148px] w-auto max-w-none origin-bottom object-contain object-bottom drop-shadow-md transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover/pillar:-translate-y-2 motion-safe:group-hover/pillar:scale-105 sm:h-[158px] md:h-[200px] lg:h-[258px]"
+                    src={pillar.badgeSrc}
+                    alt=""
+                    aria-hidden="true"
+                    width={128}
+                    height={128}
+                    className={`pointer-events-none absolute -right-1 top-1 z-20 h-9 w-9 rounded-xl shadow-md transition-transform duration-500 motion-safe:group-hover/pillar:-translate-y-1 motion-safe:group-hover/pillar:translate-x-0.5 md:-right-2 md:top-6 md:h-11 md:w-11 md:rounded-2xl lg:-right-3 lg:top-8 lg:h-12 lg:w-12 ${pillar.badgePos}`}
                   />
                 </div>
-                <img
-                  src={pillar.badgeSrc}
-                  alt=""
-                  aria-hidden="true"
-                  width={128}
-                  height={128}
-                  className={`pointer-events-none absolute -right-1 top-1 z-20 h-9 w-9 rounded-xl shadow-md transition-transform duration-500 motion-safe:group-hover/pillar:-translate-y-1 motion-safe:group-hover/pillar:translate-x-0.5 md:-right-2 md:top-6 md:h-11 md:w-11 md:rounded-2xl lg:-right-3 lg:top-8 lg:h-12 lg:w-12 ${pillar.badgePos}`}
-                />
-              </div>
 
-              <div className="flex min-w-0 flex-col gap-3 md:gap-2.5">
-                <p className="text-[13px] font-semibold leading-relaxed sm:text-sm">{pillar.subtitle}</p>
-                <div>
-                  <a
-                    href={pillar.waHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={pillar.waAria}
-                    className={`relative z-20 inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 text-xs font-bold transition-colors duration-200 ${pillar.waPillClass}`}
-                  >
-                    <MessageCircle className="h-3.5 w-3.5" />
-                    WhatsApp
-                  </a>
+                <div className="flex min-w-0 flex-col gap-3.5 md:gap-2.5">
+                  <p className="text-[13px] font-semibold leading-relaxed sm:text-sm">{pillar.subtitle}</p>
+                  <div>
+                    <a
+                      href={pillar.waHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={pillar.waAria}
+                      className={`relative z-20 inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 text-xs font-bold transition-colors duration-200 ${pillar.waPillClass}`}
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" />
+                      WhatsApp
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </section>
 
       {/* Barra fina de confianza en 1 línea por ítem */}
