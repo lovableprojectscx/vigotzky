@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ExternalLink, Menu, Phone, X } from 'lucide-react';
 import { useSiteData } from '../../context/SiteDataContext';
 import { formatWaDisplay } from '../../lib/whatsapp';
@@ -15,7 +15,28 @@ const MAIN_NAV = [
 
 export function Header() {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [scrolledPastHero, setScrolledPastHero] = useState(false);
+  const { pathname } = useLocation();
   const { settings } = useSiteData();
+  const isHome = pathname === '/';
+  const isHomeHeroTop = isHome && !scrolledPastHero;
+
+  useEffect(() => {
+    setDrawerOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!isHome) {
+      setScrolledPastHero(false);
+      return;
+    }
+    const onScroll = () => {
+      setScrolledPastHero(window.scrollY > 420);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [isHome]);
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -27,68 +48,88 @@ export function Header() {
   }, [drawerOpen]);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/95 text-[#051638] backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-2 px-4 lg:gap-6 lg:px-10">
+    <header
+      className={
+        isHomeHeroTop
+          ? 'pointer-events-none fixed inset-x-0 top-0 z-40 w-full'
+          : isHome
+            ? 'fixed inset-x-0 top-0 z-40 w-full border-b border-slate-200/80 bg-white/95 text-[#051638] shadow-xs backdrop-blur'
+            : 'sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/95 text-[#051638] backdrop-blur'
+      }
+    >
+      <div
+        className={`mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-4 lg:gap-6 lg:px-10 ${
+          isHomeHeroTop ? 'h-20' : 'h-16'
+        }`}
+      >
         <Link
           to="/"
           aria-label="Inicio Academia Vigotsky"
-          className="flex shrink-0 items-center py-1"
+          className={`pointer-events-auto flex min-h-[44px] shrink-0 items-center ${
+            isHomeHeroTop
+              ? 'rounded-2xl bg-white/95 px-3 py-1.5 shadow-sm ring-1 ring-slate-200/70 backdrop-blur'
+              : 'py-1'
+          }`}
         >
           <img
             src="/assets/logo_vigotsky_real.webp"
             alt="Corporación Educativa Vigotsky"
             width={720}
             height={174}
-            className="h-8 w-auto object-contain sm:h-9"
+            className="h-7 w-auto object-contain sm:h-8"
           />
         </Link>
 
-        <nav aria-label="Navegación principal" className="hidden items-center gap-5 lg:flex">
-          {MAIN_NAV.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className={({ isActive }) =>
-                `whitespace-nowrap text-[13px] font-semibold transition-colors duration-200 ${
-                  isActive ? 'text-[#0052FF]' : 'text-slate-600 hover:text-[#051638]'
-                }`
-              }
-            >
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
+        {!isHomeHeroTop && (
+          <nav aria-label="Navegación principal" className="hidden items-center gap-5 lg:flex">
+            {MAIN_NAV.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={({ isActive }) =>
+                  `whitespace-nowrap text-[13px] font-semibold transition-colors duration-200 ${
+                    isActive ? 'text-[#0052FF]' : 'text-slate-600 hover:text-[#051638]'
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+        )}
 
-        <div className="hidden items-center gap-3 lg:flex">
-          {settings.classroomMode === 'direct' ? (
-            <a
-              href={settings.classroomUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 hover:text-[#051638]"
-            >
-              Classroom <ExternalLink className="h-3.5 w-3.5" />
-            </a>
-          ) : (
+        {!isHomeHeroTop && (
+          <div className="hidden items-center gap-3 lg:flex">
+            {settings.classroomMode === 'direct' ? (
+              <a
+                href={settings.classroomUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 hover:text-[#051638]"
+              >
+                Classroom <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            ) : (
+              <Link
+                to="/aula-classroom"
+                className="inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 hover:text-[#051638]"
+              >
+                Classroom <ExternalLink className="h-3.5 w-3.5" />
+              </Link>
+            )}
             <Link
-              to="/aula-classroom"
-              className="inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-xs font-semibold text-slate-600 transition-colors hover:bg-slate-100 hover:text-[#051638]"
+              to="/inscripcion"
+              className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-full bg-[#0052FF] px-5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#0B3D91]"
             >
-              Classroom <ExternalLink className="h-3.5 w-3.5" />
+              Pre-matrícula
             </Link>
-          )}
-          <Link
-            to="/inscripcion"
-            className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-full bg-[#0052FF] px-5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#0B3D91]"
-          >
-            Pre-matrícula
-          </Link>
-        </div>
+          </div>
+        )}
 
-        <div className="flex shrink-0 items-center gap-2 lg:hidden">
+        <div className={`pointer-events-auto flex shrink-0 items-center gap-2 ${isHomeHeroTop ? '' : 'lg:hidden'}`}>
           <Link
             to="/inscripcion"
-            className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-full bg-[#0052FF] px-3.5 text-xs font-bold text-white transition-colors hover:bg-[#0B3D91]"
+            className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap rounded-full bg-[#0052FF] px-4 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#0B3D91]"
           >
             Pre-matrícula
           </Link>
@@ -97,7 +138,11 @@ export function Header() {
             onClick={() => setDrawerOpen((v) => !v)}
             aria-expanded={drawerOpen}
             aria-label={drawerOpen ? 'Cerrar menú' : 'Abrir menú de navegación'}
-            className="flex min-h-[44px] min-w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-[#051638] transition-colors hover:bg-slate-100"
+            className={`flex min-h-[44px] min-w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-full border text-[#051638] transition-colors ${
+              isHomeHeroTop
+                ? 'border-slate-200/80 bg-white/95 shadow-sm backdrop-blur hover:bg-white'
+                : 'rounded-xl border-slate-200 bg-slate-50 hover:bg-slate-100'
+            }`}
           >
             {drawerOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -107,7 +152,9 @@ export function Header() {
       {drawerOpen && (
         <div
           data-testid="mobile-drawer"
-          className="max-h-[calc(100dvh-64px)] overflow-y-auto border-t border-slate-200 bg-white px-4 py-4 text-[#051638] shadow-lg lg:hidden"
+          className={`pointer-events-auto max-h-[calc(100dvh-80px)] overflow-y-auto border-t border-slate-200 bg-white px-4 py-4 text-[#051638] shadow-xl ${
+            isHomeHeroTop ? 'mx-4 rounded-2xl border lg:ml-auto lg:mr-10 lg:max-w-sm' : 'lg:hidden'
+          }`}
         >
           <nav aria-label="Navegación móvil" className="flex flex-col gap-1">
             <Link

@@ -1,6 +1,6 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpenCheck, ChevronDown, MessageCircle } from 'lucide-react';
+import { ArrowRight, BookOpenCheck, ChevronDown, ChevronLeft, ChevronRight, MessageCircle, Pause, Play } from 'lucide-react';
 import { CourseBannerVisual } from '../../components/catalog/CourseBannerVisual';
 import { SeoHead } from '../../components/seo/SeoHead';
 import { useSiteData } from '../../context/SiteDataContext';
@@ -34,74 +34,142 @@ export function HomePage() {
     [settings.legalAddress, settings.waDocentes, settings.waCoarPreu, featured],
   );
 
-  const heroPillars = [
-    {
-      id: 'docentes',
-      to: '/capacitaciones',
-      title: 'Capacitaciones',
-      watermark: 'DOCENTES',
-      watermarkSize: 'text-4xl sm:text-5xl md:text-[52px] lg:text-[74px] xl:text-[82px]',
-      subtitle: 'Nombramiento, Ascenso y Quechua EIB',
-      bgClass: 'bg-[#0052FF] text-white',
-      watermarkClass: 'text-white/[0.08] group-hover/pillar:text-white/[0.11]',
-      ctaClass: 'bg-white text-[#0052FF] hover:bg-blue-50',
-      squircleClass: 'bg-[#FFC700]',
-      waPillClass:
-        'border border-white/25 bg-white/10 text-white hover:border-[#15803D] hover:bg-[#15803D]',
-      cutoutSrc: '/assets/docente_joven_cutout.webp',
-      cutoutAlt: 'Docente en Capacitación Vigotsky',
-      cutoutW: 546,
-      cutoutH: 628,
-      badgeSrc: '/assets/icons/vigotsky_icon_nombramiento.png',
-      badgePos: 'rotate-3',
-      waHref: `https://wa.me/${settings.waDocentes}?text=${encodeURIComponent('Hola Vigotsky, deseo información sobre Capacitaciones Docentes y Quechua Chanka EIB.')}`,
-      waAria: 'Consultar Capacitaciones Docentes por WhatsApp',
-    },
-    {
-      id: 'coar',
-      to: '/escolares-coar',
-      title: 'Escolares & COAR',
-      watermark: 'COAR',
-      watermarkSize: 'text-5xl sm:text-6xl md:text-[68px] lg:text-[100px]',
-      subtitle: '1.° y 2.° Secundaria y Olimpiadas',
-      bgClass: 'bg-[#0B3D91] text-white',
-      watermarkClass: 'text-white/[0.08] group-hover/pillar:text-white/[0.11]',
-      ctaClass: 'bg-[#FFC700] text-[#051638] hover:brightness-95',
-      squircleClass: 'bg-white shadow-[0_18px_40px_rgba(5,22,56,0.22)]',
-      waPillClass:
-        'border border-white/25 bg-white/10 text-white hover:border-[#15803D] hover:bg-[#15803D]',
-      cutoutSrc: '/assets/alumna_coar_cutout.webp',
-      cutoutAlt: 'Estudiante Preparación COAR',
-      cutoutW: 720,
-      cutoutH: 1148,
-      badgeSrc: '/assets/icons/vigotsky_icon_coar_ruta.png',
-      badgePos: '-rotate-3',
-      waHref: `https://wa.me/${settings.waCoarPreu}?text=${encodeURIComponent('Hola Vigotsky, deseo información sobre Preparación Escolar y COAR.')}`,
-      waAria: 'Consultar Escolares y COAR por WhatsApp',
-    },
-    {
-      id: 'unsch',
-      to: '/pre-unsch',
-      title: 'Pre UNSCH',
-      watermark: 'UNSCH',
-      watermarkSize: 'text-5xl sm:text-6xl md:text-[64px] lg:text-[96px]',
-      subtitle: 'Áreas I, II y III • Verano 2027',
-      bgClass: 'bg-[#F4F7FB] text-[#051638]',
-      watermarkClass: 'text-[#051638]/[0.055] group-hover/pillar:text-[#051638]/[0.08]',
-      ctaClass: 'bg-white text-[#051638] ring-1 ring-slate-200/80 hover:bg-slate-50',
-      squircleClass: 'bg-[#0052FF]',
-      waPillClass:
-        'border border-slate-300 bg-white text-[#15803D] hover:border-[#15803D] hover:bg-[#15803D] hover:text-white',
-      cutoutSrc: '/assets/estudiante_alegre_cutout.webp',
-      cutoutAlt: 'Postulante Preuniversitario UNSCH',
-      cutoutW: 720,
-      cutoutH: 738,
-      badgeSrc: '/assets/icons/vigotsky_icon_pre_unsch.png',
-      badgePos: 'rotate-3',
-      waHref: `https://wa.me/${settings.waCoarPreu}?text=${encodeURIComponent('Hola Vigotsky, deseo información sobre el Ciclo Preuniversitario UNSCH.')}`,
-      waAria: 'Consultar Ciclo Preuniversitario UNSCH por WhatsApp',
-    },
-  ] as const;
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+
+  const heroSlides = useMemo(
+    () => [
+      {
+        id: 'docentes',
+        to: '/capacitaciones',
+        kicker: '280H • DOCENTES MINEDU Y EIB',
+        title: 'Nombramiento, Ascenso y Quechua Chanka',
+        subtitle:
+          'Preparación presencial en Huamanga y virtual en vivo con casuística MINEDU y simulacros comentados.',
+        ctaLabel: 'Ver capacitaciones',
+        watermark: 'DOCENTES',
+        bgClass: 'bg-[#0052FF] text-white',
+        kickerClass: 'bg-[#FFC700] text-[#051638]',
+        watermarkClass: 'text-white/[0.08]',
+        ctaClass: 'bg-white text-[#0052FF] hover:bg-blue-50',
+        squircleClass: 'bg-[#FFC700]',
+        waPillClass:
+          'border border-white/30 bg-white/10 text-white hover:border-[#15803D] hover:bg-[#15803D]',
+        controlClass: 'border-white/25 bg-white/15 text-white hover:bg-white/25',
+        dotActiveClass: 'w-7 bg-[#FFC700]',
+        dotIdleClass: 'w-2 bg-white/40 hover:bg-white/70',
+        imageKind: 'cutout' as const,
+        imageSrc: '/assets/docente_joven_cutout.webp',
+        imageAlt: 'Docente en Capacitación Vigotsky',
+        imageW: 546,
+        imageH: 628,
+        badgeSrc: '/assets/icons/vigotsky_icon_nombramiento.png',
+        waHref: `https://wa.me/${settings.waDocentes}?text=${encodeURIComponent('Hola Vigotsky, deseo información sobre Capacitaciones Docentes y Quechua Chanka EIB.')}`,
+        waAria: 'Consultar Capacitaciones Docentes por WhatsApp',
+      },
+      {
+        id: 'coar',
+        to: '/escolares-coar',
+        kicker: '180H • ESCOLARES 1.° Y 2.° SECUNDARIA',
+        title: 'Preparación Escolar y COAR Ayacucho',
+        subtitle:
+          'Razonamiento matemático, comprensión lectora, simulacros semanales y entrenamiento integral Fase II.',
+        ctaLabel: 'Ver plan COAR',
+        watermark: 'COAR',
+        bgClass: 'bg-[#0B3D91] text-white',
+        kickerClass: 'bg-[#FFC700] text-[#051638]',
+        watermarkClass: 'text-white/[0.08]',
+        ctaClass: 'bg-[#FFC700] text-[#051638] hover:brightness-95',
+        squircleClass: 'bg-white shadow-[0_18px_40px_rgba(5,22,56,0.28)]',
+        waPillClass:
+          'border border-white/30 bg-white/10 text-white hover:border-[#15803D] hover:bg-[#15803D]',
+        controlClass: 'border-white/25 bg-white/15 text-white hover:bg-white/25',
+        dotActiveClass: 'w-7 bg-[#FFC700]',
+        dotIdleClass: 'w-2 bg-white/40 hover:bg-white/70',
+        imageKind: 'cutout' as const,
+        imageSrc: '/assets/alumna_coar_cutout.webp',
+        imageAlt: 'Estudiante Preparación COAR',
+        imageW: 720,
+        imageH: 1148,
+        badgeSrc: '/assets/icons/vigotsky_icon_coar_ruta.png',
+        waHref: `https://wa.me/${settings.waCoarPreu}?text=${encodeURIComponent('Hola Vigotsky, deseo información sobre Preparación Escolar y COAR.')}`,
+        waAria: 'Consultar Escolares y COAR por WhatsApp',
+      },
+      {
+        id: 'unsch',
+        to: '/pre-unsch',
+        kicker: '240H • ÁREAS I, II Y III',
+        title: 'Ciclo Preuniversitario UNSCH 2027',
+        subtitle:
+          'Simulacros presenciales de 100 preguntas los sábados en Jr. 28 de Julio 178 y rankings por escuela.',
+        ctaLabel: 'Pre-matricularme',
+        watermark: 'UNSCH',
+        bgClass: 'bg-[#F4F7FB] text-[#051638]',
+        kickerClass: 'bg-[#0052FF] text-white',
+        watermarkClass: 'text-[#051638]/[0.06]',
+        ctaClass: 'bg-[#0052FF] text-white hover:bg-[#0B3D91]',
+        squircleClass: 'bg-[#0052FF]',
+        waPillClass:
+          'border border-slate-300 bg-white text-[#15803D] hover:border-[#15803D] hover:bg-[#15803D] hover:text-white',
+        controlClass: 'border-slate-300 bg-white/90 text-[#051638] hover:bg-white',
+        dotActiveClass: 'w-7 bg-[#0052FF]',
+        dotIdleClass: 'w-2 bg-slate-300 hover:bg-slate-400',
+        imageKind: 'cutout' as const,
+        imageSrc: '/assets/postulantes_unsch_cutout.webp',
+        imageAlt: 'Postulantes Ciclo Preuniversitario UNSCH',
+        imageW: 720,
+        imageH: 738,
+        badgeSrc: '/assets/icons/vigotsky_icon_pre_unsch.png',
+        waHref: `https://wa.me/${settings.waCoarPreu}?text=${encodeURIComponent('Hola Vigotsky, deseo información sobre el Ciclo Preuniversitario UNSCH.')}`,
+        waAria: 'Consultar Ciclo Preuniversitario UNSCH por WhatsApp',
+      },
+      {
+        id: 'olimpiada',
+        to: '/cursos/olimpiada-regional-vigotsky',
+        kicker: 'AYACUCHO 2027 • MATEMÁTICA Y COMUNICACIÓN',
+        title: 'Olimpiada Regional Vigotsky 2027',
+        subtitle:
+          'Convocatoria regional escolar en Huamanga con medallas, gallardetes, diplomas y becas integrales.',
+        ctaLabel: 'Ver bases 2027',
+        watermark: 'OLIMPIADA',
+        bgClass: 'bg-[#051638] text-white',
+        kickerClass: 'bg-[#FFC700] text-[#051638]',
+        watermarkClass: 'text-white/[0.06]',
+        ctaClass: 'bg-[#FFC700] text-[#051638] hover:brightness-95',
+        squircleClass: 'bg-[#0052FF]',
+        waPillClass:
+          'border border-white/30 bg-white/10 text-white hover:border-[#15803D] hover:bg-[#15803D]',
+        controlClass: 'border-white/25 bg-white/15 text-white hover:bg-white/25',
+        dotActiveClass: 'w-7 bg-[#FFC700]',
+        dotIdleClass: 'w-2 bg-white/40 hover:bg-white/70',
+        imageKind: 'photo' as const,
+        imageSrc: '/assets/olimpiada_2026_4k.webp',
+        imageAlt: 'Medallistas de la Olimpiada Regional Vigotsky',
+        imageW: 1200,
+        imageH: 800,
+        badgeSrc: '/assets/icons/vigotsky_icon_olimpiadas.png',
+        waHref: `https://wa.me/${settings.waCoarPreu}?text=${encodeURIComponent('Hola Vigotsky, deseo información sobre la Olimpiada Regional Vigotsky 2027.')}`,
+        waAria: 'Consultar Olimpiada Regional por WhatsApp',
+      },
+    ],
+    [settings.waDocentes, settings.waCoarPreu],
+  );
+
+  useEffect(() => {
+    if (isPaused) return;
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 6500);
+    return () => window.clearInterval(timer);
+  }, [isPaused, heroSlides.length]);
+
+  const currentSlide = heroSlides[activeSlide] ?? heroSlides[0];
+  const goPrev = () => setActiveSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
+  const goNext = () => setActiveSlide((prev) => (prev + 1) % heroSlides.length);
 
   return (
     <div className="bg-white">
@@ -112,85 +180,197 @@ export function HomePage() {
         jsonLd={orgJsonLd}
       />
 
-      {/* 3 Caminos Hero — Bandas de ancho completo con corte diagonal editorial en móvil + 3 columnas en desktop */}
-      <section className="grid grid-cols-1 bg-[#F4F7FB] md:min-h-[450px] md:grid-cols-3 lg:min-h-[530px]">
-        {heroPillars.map((pillar, index) => {
-          const mobileDiagonalClass =
-            index === 0
-              ? 'pb-11 pt-7 [clip-path:polygon(0_0,100%_0,100%_calc(100%-22px),0_100%)] md:pb-6 md:pt-6 md:[clip-path:none]'
-              : index === 1
-                ? '-mt-[22px] pb-11 pt-11 [clip-path:polygon(0_22px,100%_0,100%_calc(100%-22px),0_100%)] md:mt-0 md:pb-6 md:pt-6 md:[clip-path:none]'
-                : '-mt-[22px] pb-8 pt-11 [clip-path:polygon(0_22px,100%_0,100%_100%,0_100%)] md:mt-0 md:pb-6 md:pt-6 md:[clip-path:none]';
+      {/* Primera vista tipo diapositivas full-screen (estilo Aduni / César Vallejo / Pamer) */}
+      <section
+        aria-roledescription="carousel"
+        aria-label="Diapositivas principales Academia Vigotsky"
+        tabIndex={0}
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowLeft') goPrev();
+          if (e.key === 'ArrowRight') goNext();
+        }}
+        onTouchStart={(e) => {
+          touchStartX.current = e.touches[0]?.clientX ?? null;
+        }}
+        onTouchEnd={(e) => {
+          if (touchStartX.current === null) return;
+          const deltaX = (e.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current;
+          touchStartX.current = null;
+          if (Math.abs(deltaX) > 48) {
+            if (deltaX > 0) goPrev();
+            else goNext();
+          }
+        }}
+        className={`relative flex min-h-[calc(100svh-72px)] flex-col justify-between overflow-hidden pb-8 pt-24 transition-colors duration-500 sm:min-h-[640px] sm:pt-28 lg:min-h-[88svh] lg:max-h-[860px] lg:pb-12 ${currentSlide.bgClass}`}
+      >
+        <span
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 select-none whitespace-nowrap text-center font-display text-[76px] font-black uppercase tracking-tighter sm:text-[130px] lg:text-[210px] ${currentSlide.watermarkClass}`}
+        >
+          {currentSlide.watermark}
+        </span>
 
-          return (
-            <div
-              key={pillar.id}
-              className={`group/pillar relative flex min-h-[246px] flex-col justify-between overflow-hidden px-5 sm:min-h-[260px] sm:px-7 md:min-h-[450px] md:p-6 lg:min-h-[530px] lg:p-9 ${mobileDiagonalClass} ${pillar.bgClass}`}
+        {/* Flechas laterales en Desktop */}
+        <button
+          type="button"
+          onClick={goPrev}
+          aria-label="Diapositiva anterior"
+          className={`hidden md:flex absolute left-4 top-1/2 z-20 h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border backdrop-blur transition-colors lg:left-6 ${currentSlide.controlClass}`}
+        >
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+        <button
+          type="button"
+          onClick={goNext}
+          aria-label="Siguiente diapositiva"
+          className={`hidden md:flex absolute right-4 top-1/2 z-20 h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border backdrop-blur transition-colors lg:right-6 ${currentSlide.controlClass}`}
+        >
+          <ChevronRight className="h-5 w-5" />
+        </button>
+
+        {/* Contenido central de la diapositiva activa */}
+        <div className="relative z-10 mx-auto my-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-8 px-6 md:grid-cols-12 md:px-16 lg:gap-12 lg:px-20">
+          <div className="space-y-5 text-center md:col-span-7 md:text-left">
+            <span
+              className={`inline-flex rounded-full px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider shadow-xs ${currentSlide.kickerClass}`}
             >
-              <Link to={pillar.to} aria-hidden="true" tabIndex={-1} className="absolute inset-0 z-0" />
+              {currentSlide.kicker}
+            </span>
 
-              <span
-                aria-hidden="true"
-                className={`pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 select-none whitespace-nowrap text-center font-display font-black uppercase tracking-tighter transition-colors duration-500 md:top-[29%] ${pillar.watermarkSize} ${pillar.watermarkClass}`}
+            <h2 className="font-display text-3xl font-extrabold leading-[1.08] tracking-tight sm:text-4xl lg:text-[52px]">
+              {currentSlide.title}
+            </h2>
+
+            <p className="mx-auto max-w-xl text-sm leading-relaxed opacity-90 sm:text-base md:mx-0 lg:text-lg">
+              {currentSlide.subtitle}
+            </p>
+
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-1 md:justify-start">
+              <Link
+                to={currentSlide.to}
+                className={`inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 py-3 font-display text-sm font-black shadow-md transition-colors duration-200 sm:text-base ${currentSlide.ctaClass}`}
               >
-                {pillar.watermark}
-              </span>
-
-              <div className="relative z-10 grid grid-cols-[1fr_138px] items-center gap-3 sm:grid-cols-[1fr_156px] sm:gap-4 md:flex md:h-full md:flex-col md:items-stretch md:justify-between md:gap-0">
-                <div className="min-w-0">
-                  <Link
-                    to={pillar.to}
-                    className={`inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 py-2 font-display text-[13px] font-black shadow-sm transition-colors duration-200 sm:gap-2 sm:px-4 sm:text-base lg:px-5 lg:py-2.5 lg:text-lg ${pillar.ctaClass}`}
-                  >
-                    {pillar.title}
-                    <ArrowRight className="h-4 w-4 transition-transform duration-300 motion-safe:group-hover/pillar:translate-x-1 lg:h-5 lg:w-5" />
-                  </Link>
-                </div>
-
-                <div className="relative row-span-2 flex h-[164px] w-[138px] items-end justify-center self-end sm:h-[178px] sm:w-[156px] md:row-span-1 md:my-3 md:h-[212px] md:w-[190px] md:self-center lg:my-4 lg:h-[268px] lg:w-[232px]">
-                  <div
-                    aria-hidden="true"
-                    className={`absolute inset-x-1 bottom-0 h-[124px] rounded-[22px] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover/pillar:scale-[0.97] sm:h-[134px] md:inset-x-0 md:h-[164px] md:rounded-[24px] lg:h-[208px] lg:rounded-[28px] ${pillar.squircleClass}`}
-                  />
-                  <div className="relative z-10 flex h-full w-full items-end justify-center [clip-path:inset(-28px_-6px_0px_-6px_round_0px_0px_22px_22px)] md:[clip-path:inset(-56px_-18px_0px_-18px_round_0px_0px_24px_24px)] lg:[clip-path:inset(-72px_-26px_0px_-26px_round_0px_0px_28px_28px)]">
-                    <img
-                      src={pillar.cutoutSrc}
-                      alt={pillar.cutoutAlt}
-                      width={pillar.cutoutW}
-                      height={pillar.cutoutH}
-                      fetchPriority="high"
-                      className="h-[154px] w-auto max-w-none origin-bottom object-contain object-bottom drop-shadow-md transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover/pillar:-translate-y-2 motion-safe:group-hover/pillar:scale-105 sm:h-[166px] md:h-[200px] lg:h-[258px]"
-                    />
-                  </div>
-                  <img
-                    src={pillar.badgeSrc}
-                    alt=""
-                    aria-hidden="true"
-                    width={128}
-                    height={128}
-                    className={`pointer-events-none absolute -right-1 top-1 z-20 h-9 w-9 rounded-xl shadow-md transition-transform duration-500 motion-safe:group-hover/pillar:-translate-y-1 motion-safe:group-hover/pillar:translate-x-0.5 md:-right-2 md:top-6 md:h-11 md:w-11 md:rounded-2xl lg:-right-3 lg:top-8 lg:h-12 lg:w-12 ${pillar.badgePos}`}
-                  />
-                </div>
-
-                <div className="flex min-w-0 flex-col gap-3.5 md:gap-2.5">
-                  <p className="text-[13px] font-semibold leading-relaxed sm:text-sm">{pillar.subtitle}</p>
-                  <div>
-                    <a
-                      href={pillar.waHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={pillar.waAria}
-                      className={`relative z-20 inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 text-xs font-bold transition-colors duration-200 ${pillar.waPillClass}`}
-                    >
-                      <MessageCircle className="h-3.5 w-3.5" />
-                      WhatsApp
-                    </a>
-                  </div>
-                </div>
-              </div>
+                {currentSlide.ctaLabel}
+                <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" />
+              </Link>
+              <a
+                href={currentSlide.waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={currentSlide.waAria}
+                className={`inline-flex min-h-[48px] items-center gap-2 rounded-full px-5 py-3 text-xs font-bold transition-colors duration-200 sm:text-sm ${currentSlide.waPillClass}`}
+              >
+                <MessageCircle className="h-4 w-4" />
+                WhatsApp
+              </a>
             </div>
-          );
-        })}
+          </div>
+
+          <div className="relative flex items-end justify-center md:col-span-5">
+            {currentSlide.imageKind === 'cutout' ? (
+              <div className="relative flex h-[270px] w-[240px] items-end justify-center sm:h-[340px] sm:w-[300px] lg:h-[420px] lg:w-[360px]">
+                <div
+                  aria-hidden="true"
+                  className={`absolute inset-x-2 bottom-0 h-[205px] rounded-[30px] sm:h-[260px] sm:rounded-[34px] lg:h-[325px] lg:rounded-[40px] ${currentSlide.squircleClass}`}
+                />
+                <div className="relative z-10 flex h-full w-full items-end justify-center [clip-path:inset(-40px_-10px_0px_-10px_round_0px_0px_30px_30px)] sm:[clip-path:inset(-56px_-18px_0px_-18px_round_0px_0px_34px_34px)] lg:[clip-path:inset(-72px_-26px_0px_-26px_round_0px_0px_40px_40px)]">
+                  <img
+                    src={currentSlide.imageSrc}
+                    alt={currentSlide.imageAlt}
+                    width={currentSlide.imageW}
+                    height={currentSlide.imageH}
+                    fetchPriority="high"
+                    className="h-[255px] w-auto max-w-none origin-bottom object-contain object-bottom drop-shadow-xl sm:h-[325px] lg:h-[405px]"
+                  />
+                </div>
+                <img
+                  src={currentSlide.badgeSrc}
+                  alt=""
+                  aria-hidden="true"
+                  width={128}
+                  height={128}
+                  className="pointer-events-none absolute right-0 top-6 z-20 h-11 w-11 rotate-3 rounded-2xl shadow-lg sm:h-14 sm:w-14 lg:h-16 lg:w-16"
+                />
+              </div>
+            ) : (
+              <div className="relative w-full max-w-[440px]">
+                <div className="overflow-hidden rounded-[28px] border-4 border-white/15 shadow-2xl">
+                  <img
+                    src={currentSlide.imageSrc}
+                    alt={currentSlide.imageAlt}
+                    width={currentSlide.imageW}
+                    height={currentSlide.imageH}
+                    fetchPriority="high"
+                    className="aspect-[3/2] w-full object-cover"
+                  />
+                </div>
+                <img
+                  src={currentSlide.badgeSrc}
+                  alt=""
+                  aria-hidden="true"
+                  width={128}
+                  height={128}
+                  className="pointer-events-none absolute -right-2 -top-3 z-20 h-12 w-12 rotate-3 rounded-2xl shadow-lg sm:h-14 sm:w-14"
+                />
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Barra inferior de controles e indicadores de diapositivas */}
+        <div className="relative z-20 mx-auto mt-6 flex w-full max-w-[1440px] items-center justify-between gap-4 px-6 md:px-16 lg:px-20">
+          <div className="flex items-center gap-1">
+            {heroSlides.map((slide, idx) => (
+              <button
+                key={slide.id}
+                type="button"
+                onClick={() => setActiveSlide(idx)}
+                aria-label={`Ir a diapositiva ${idx + 1}: ${slide.title}`}
+                aria-current={idx === activeSlide ? 'true' : undefined}
+                className="flex min-h-[44px] min-w-[28px] cursor-pointer items-center justify-center px-1"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`block h-2.5 rounded-full transition-all duration-300 ${
+                    idx === activeSlide ? currentSlide.dotActiveClass : currentSlide.dotIdleClass
+                  }`}
+                />
+              </button>
+            ))}
+            <span className="ml-2 text-xs font-bold opacity-80">
+              0{activeSlide + 1} / 0{heroSlides.length}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={goPrev}
+              aria-label="Diapositiva anterior móvil"
+              className={`flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border transition-colors md:hidden ${currentSlide.controlClass}`}
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={goNext}
+              aria-label="Siguiente diapositiva móvil"
+              className={`flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border transition-colors md:hidden ${currentSlide.controlClass}`}
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsPaused((v) => !v)}
+              aria-label={isPaused ? 'Reanudar diapositivas' : 'Pausar diapositivas'}
+              className={`flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border transition-colors ${currentSlide.controlClass}`}
+            >
+              {isPaused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+            </button>
+          </div>
+        </div>
       </section>
 
       {/* Barra fina de confianza en 1 línea por ítem */}
