@@ -206,7 +206,7 @@ export function HomePage() {
         </button>
 
         {/* Barra inferior flotante: indicadores + acción rápida + controles */}
-        <div className="pointer-events-none relative z-20 mx-auto flex w-full max-w-[1440px] items-center justify-between gap-3 px-4 pb-4 md:px-16 md:pb-6 lg:px-20">
+        <div className="pointer-events-none relative z-20 mx-auto flex w-full max-w-[1440px] items-center justify-between gap-2 pl-4 pr-[84px] pb-4 sm:pr-36 md:px-16 md:pb-6 lg:px-20">
           <div className="pointer-events-auto flex items-center gap-0.5 rounded-full bg-black/20 px-2.5 backdrop-blur-md sm:gap-1">
             {heroSlides.map((slide, idx) => (
               <button
