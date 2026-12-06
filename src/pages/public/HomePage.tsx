@@ -43,112 +43,68 @@ export function HomePage() {
       {
         id: 'docentes',
         to: '/capacitaciones',
-        kicker: '280H • DOCENTES MINEDU Y EIB',
-        title: 'Nombramiento, Ascenso y Quechua Chanka',
-        subtitle:
-          'Preparación presencial en Huamanga y virtual en vivo con casuística MINEDU y simulacros comentados.',
+        title: 'Capacitación Docente 2027: Nombramiento, Ascenso y Quechua Chanka EIB',
         ctaLabel: 'Ver capacitaciones',
-        watermark: 'DOCENTES',
         bgClass: 'bg-[#0052FF] text-white',
-        kickerClass: 'bg-[#FFC700] text-[#051638]',
-        watermarkClass: 'text-white/[0.08]',
         ctaClass: 'bg-white text-[#0052FF] hover:bg-blue-50',
-        squircleClass: 'bg-[#FFC700]',
         waPillClass:
-          'border border-white/30 bg-white/10 text-white hover:border-[#15803D] hover:bg-[#15803D]',
-        controlClass: 'border-white/25 bg-white/15 text-white hover:bg-white/25',
+          'border border-white/30 bg-[#051638]/40 text-white backdrop-blur hover:border-[#15803D] hover:bg-[#15803D]',
+        controlClass: 'border-white/25 bg-[#051638]/35 text-white hover:bg-[#051638]/55',
         dotActiveClass: 'w-7 bg-[#FFC700]',
-        dotIdleClass: 'w-2 bg-white/40 hover:bg-white/70',
-        imageKind: 'cutout' as const,
-        imageSrc: '/assets/docente_joven_cutout.webp',
-        imageAlt: 'Docente en Capacitación Vigotsky',
-        imageW: 546,
-        imageH: 628,
-        badgeSrc: '/assets/icons/vigotsky_icon_nombramiento.png',
+        dotIdleClass: 'w-2 bg-white/45 hover:bg-white/75',
+        desktopBanner: '/assets/hero/hero_docentes_desktop.webp',
+        mobileBanner: '/assets/hero/hero_docentes_mobile.webp',
         waHref: `https://wa.me/${settings.waDocentes}?text=${encodeURIComponent('Hola Vigotsky, deseo información sobre Capacitaciones Docentes y Quechua Chanka EIB.')}`,
         waAria: 'Consultar Capacitaciones Docentes por WhatsApp',
       },
       {
         id: 'coar',
         to: '/escolares-coar',
-        kicker: '180H • ESCOLARES 1.° Y 2.° SECUNDARIA',
-        title: 'Preparación Escolar y COAR Ayacucho',
-        subtitle:
-          'Razonamiento matemático, comprensión lectora, simulacros semanales y entrenamiento integral Fase II.',
+        title: 'Preparación Escolar y COAR Ayacucho — 1.° y 2.° de Secundaria',
         ctaLabel: 'Ver plan COAR',
-        watermark: 'COAR',
         bgClass: 'bg-[#0B3D91] text-white',
-        kickerClass: 'bg-[#FFC700] text-[#051638]',
-        watermarkClass: 'text-white/[0.08]',
         ctaClass: 'bg-[#FFC700] text-[#051638] hover:brightness-95',
-        squircleClass: 'bg-white shadow-[0_18px_40px_rgba(5,22,56,0.28)]',
         waPillClass:
-          'border border-white/30 bg-white/10 text-white hover:border-[#15803D] hover:bg-[#15803D]',
-        controlClass: 'border-white/25 bg-white/15 text-white hover:bg-white/25',
+          'border border-white/30 bg-[#051638]/40 text-white backdrop-blur hover:border-[#15803D] hover:bg-[#15803D]',
+        controlClass: 'border-white/25 bg-[#051638]/35 text-white hover:bg-[#051638]/55',
         dotActiveClass: 'w-7 bg-[#FFC700]',
-        dotIdleClass: 'w-2 bg-white/40 hover:bg-white/70',
-        imageKind: 'cutout' as const,
-        imageSrc: '/assets/alumna_coar_cutout.webp',
-        imageAlt: 'Estudiante Preparación COAR',
-        imageW: 720,
-        imageH: 1148,
-        badgeSrc: '/assets/icons/vigotsky_icon_coar_ruta.png',
+        dotIdleClass: 'w-2 bg-white/45 hover:bg-white/75',
+        desktopBanner: '/assets/hero/hero_coar_desktop.webp',
+        mobileBanner: '/assets/hero/hero_coar_mobile.webp',
         waHref: `https://wa.me/${settings.waCoarPreu}?text=${encodeURIComponent('Hola Vigotsky, deseo información sobre Preparación Escolar y COAR.')}`,
         waAria: 'Consultar Escolares y COAR por WhatsApp',
       },
       {
         id: 'unsch',
         to: '/pre-unsch',
-        kicker: '240H • ÁREAS I, II Y III',
-        title: 'Ciclo Preuniversitario UNSCH 2027',
-        subtitle:
-          'Simulacros presenciales de 100 preguntas los sábados en Jr. 28 de Julio 178 y rankings por escuela.',
+        title: 'Ciclo Preuniversitario UNSCH 2027 — Áreas I, II y III',
         ctaLabel: 'Pre-matricularme',
-        watermark: 'UNSCH',
-        bgClass: 'bg-[#F4F7FB] text-[#051638]',
-        kickerClass: 'bg-[#0052FF] text-white',
-        watermarkClass: 'text-[#051638]/[0.06]',
+        bgClass: 'bg-[#EFF5FF] text-[#051638]',
         ctaClass: 'bg-[#0052FF] text-white hover:bg-[#0B3D91]',
-        squircleClass: 'bg-[#0052FF]',
         waPillClass:
-          'border border-slate-300 bg-white text-[#15803D] hover:border-[#15803D] hover:bg-[#15803D] hover:text-white',
-        controlClass: 'border-slate-300 bg-white/90 text-[#051638] hover:bg-white',
+          'border border-slate-300 bg-white/90 text-[#15803D] backdrop-blur hover:border-[#15803D] hover:bg-[#15803D] hover:text-white',
+        controlClass: 'border-slate-300 bg-white/85 text-[#051638] hover:bg-white',
         dotActiveClass: 'w-7 bg-[#0052FF]',
         dotIdleClass: 'w-2 bg-slate-300 hover:bg-slate-400',
-        imageKind: 'cutout' as const,
-        imageSrc: '/assets/postulantes_unsch_cutout.webp',
-        imageAlt: 'Postulantes Ciclo Preuniversitario UNSCH',
-        imageW: 720,
-        imageH: 738,
-        badgeSrc: '/assets/icons/vigotsky_icon_pre_unsch.png',
+        desktopBanner: '/assets/hero/hero_unsch_desktop.webp',
+        mobileBanner: '/assets/hero/hero_unsch_mobile.webp',
         waHref: `https://wa.me/${settings.waCoarPreu}?text=${encodeURIComponent('Hola Vigotsky, deseo información sobre el Ciclo Preuniversitario UNSCH.')}`,
         waAria: 'Consultar Ciclo Preuniversitario UNSCH por WhatsApp',
       },
       {
         id: 'olimpiada',
         to: '/cursos/olimpiada-regional-vigotsky',
-        kicker: 'AYACUCHO 2027 • MATEMÁTICA Y COMUNICACIÓN',
-        title: 'Olimpiada Regional Vigotsky 2027',
-        subtitle:
-          'Convocatoria regional escolar en Huamanga con medallas, gallardetes, diplomas y becas integrales.',
+        title: 'Olimpiada Regional Vigotsky 2027 — Matemática y Comunicación',
         ctaLabel: 'Ver bases 2027',
-        watermark: 'OLIMPIADA',
         bgClass: 'bg-[#051638] text-white',
-        kickerClass: 'bg-[#FFC700] text-[#051638]',
-        watermarkClass: 'text-white/[0.06]',
         ctaClass: 'bg-[#FFC700] text-[#051638] hover:brightness-95',
-        squircleClass: 'bg-[#0052FF]',
         waPillClass:
-          'border border-white/30 bg-white/10 text-white hover:border-[#15803D] hover:bg-[#15803D]',
-        controlClass: 'border-white/25 bg-white/15 text-white hover:bg-white/25',
+          'border border-white/30 bg-[#051638]/50 text-white backdrop-blur hover:border-[#15803D] hover:bg-[#15803D]',
+        controlClass: 'border-white/25 bg-[#051638]/40 text-white hover:bg-[#051638]/65',
         dotActiveClass: 'w-7 bg-[#FFC700]',
-        dotIdleClass: 'w-2 bg-white/40 hover:bg-white/70',
-        imageKind: 'photo' as const,
-        imageSrc: '/assets/olimpiada_2026_4k.webp',
-        imageAlt: 'Medallistas de la Olimpiada Regional Vigotsky',
-        imageW: 1200,
-        imageH: 800,
-        badgeSrc: '/assets/icons/vigotsky_icon_olimpiadas.png',
+        dotIdleClass: 'w-2 bg-white/45 hover:bg-white/75',
+        desktopBanner: '/assets/hero/hero_olimpiada_desktop.webp',
+        mobileBanner: '/assets/hero/hero_olimpiada_mobile.webp',
         waHref: `https://wa.me/${settings.waCoarPreu}?text=${encodeURIComponent('Hola Vigotsky, deseo información sobre la Olimpiada Regional Vigotsky 2027.')}`,
         waAria: 'Consultar Olimpiada Regional por WhatsApp',
       },
@@ -211,14 +167,25 @@ export function HomePage() {
             else goNext();
           }
         }}
-        className={`relative flex min-h-[calc(100svh-72px)] flex-col justify-between overflow-hidden pb-8 pt-24 transition-colors duration-500 sm:min-h-[640px] sm:pt-28 lg:min-h-[88svh] lg:max-h-[860px] lg:pb-12 ${currentSlide.bgClass}`}
+        className={`relative flex aspect-[780/1200] w-full flex-col justify-end overflow-hidden transition-colors duration-500 md:aspect-[1920/860] md:max-h-[820px] ${currentSlide.bgClass}`}
       >
-        <span
-          aria-hidden="true"
-          className={`pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 select-none whitespace-nowrap text-center font-display text-[76px] font-black uppercase tracking-tighter sm:text-[130px] lg:text-[210px] ${currentSlide.watermarkClass}`}
+        <Link
+          to={currentSlide.to}
+          aria-label={currentSlide.title}
+          className="absolute inset-0 z-0 block"
         >
-          {currentSlide.watermark}
-        </span>
+          <picture className="block h-full w-full">
+            <source media="(max-width: 767px)" srcSet={currentSlide.mobileBanner} />
+            <img
+              src={currentSlide.desktopBanner}
+              alt={currentSlide.title}
+              width={1920}
+              height={860}
+              fetchPriority="high"
+              className="h-full w-full object-cover object-center"
+            />
+          </picture>
+        </Link>
 
         {/* Flechas laterales en Desktop */}
         <button
@@ -238,98 +205,9 @@ export function HomePage() {
           <ChevronRight className="h-5 w-5" />
         </button>
 
-        {/* Contenido central de la diapositiva activa */}
-        <div className="relative z-10 mx-auto my-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-8 px-6 md:grid-cols-12 md:px-16 lg:gap-12 lg:px-20">
-          <div className="space-y-5 text-center md:col-span-7 md:text-left">
-            <span
-              className={`inline-flex rounded-full px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider shadow-xs ${currentSlide.kickerClass}`}
-            >
-              {currentSlide.kicker}
-            </span>
-
-            <h2 className="font-display text-3xl font-extrabold leading-[1.08] tracking-tight sm:text-4xl lg:text-[52px]">
-              {currentSlide.title}
-            </h2>
-
-            <p className="mx-auto max-w-xl text-sm leading-relaxed opacity-90 sm:text-base md:mx-0 lg:text-lg">
-              {currentSlide.subtitle}
-            </p>
-
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-1 md:justify-start">
-              <Link
-                to={currentSlide.to}
-                className={`inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 py-3 font-display text-sm font-black shadow-md transition-colors duration-200 sm:text-base ${currentSlide.ctaClass}`}
-              >
-                {currentSlide.ctaLabel}
-                <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" />
-              </Link>
-              <a
-                href={currentSlide.waHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={currentSlide.waAria}
-                className={`inline-flex min-h-[48px] items-center gap-2 rounded-full px-5 py-3 text-xs font-bold transition-colors duration-200 sm:text-sm ${currentSlide.waPillClass}`}
-              >
-                <MessageCircle className="h-4 w-4" />
-                WhatsApp
-              </a>
-            </div>
-          </div>
-
-          <div className="relative flex items-end justify-center md:col-span-5">
-            {currentSlide.imageKind === 'cutout' ? (
-              <div className="relative flex h-[270px] w-[240px] items-end justify-center sm:h-[340px] sm:w-[300px] lg:h-[420px] lg:w-[360px]">
-                <div
-                  aria-hidden="true"
-                  className={`absolute inset-x-2 bottom-0 h-[205px] rounded-[30px] sm:h-[260px] sm:rounded-[34px] lg:h-[325px] lg:rounded-[40px] ${currentSlide.squircleClass}`}
-                />
-                <div className="relative z-10 flex h-full w-full items-end justify-center [clip-path:inset(-40px_-10px_0px_-10px_round_0px_0px_30px_30px)] sm:[clip-path:inset(-56px_-18px_0px_-18px_round_0px_0px_34px_34px)] lg:[clip-path:inset(-72px_-26px_0px_-26px_round_0px_0px_40px_40px)]">
-                  <img
-                    src={currentSlide.imageSrc}
-                    alt={currentSlide.imageAlt}
-                    width={currentSlide.imageW}
-                    height={currentSlide.imageH}
-                    fetchPriority="high"
-                    className="h-[255px] w-auto max-w-none origin-bottom object-contain object-bottom drop-shadow-xl sm:h-[325px] lg:h-[405px]"
-                  />
-                </div>
-                <img
-                  src={currentSlide.badgeSrc}
-                  alt=""
-                  aria-hidden="true"
-                  width={128}
-                  height={128}
-                  className="pointer-events-none absolute right-0 top-6 z-20 h-11 w-11 rotate-3 rounded-2xl shadow-lg sm:h-14 sm:w-14 lg:h-16 lg:w-16"
-                />
-              </div>
-            ) : (
-              <div className="relative w-full max-w-[440px]">
-                <div className="overflow-hidden rounded-[28px] border-4 border-white/15 shadow-2xl">
-                  <img
-                    src={currentSlide.imageSrc}
-                    alt={currentSlide.imageAlt}
-                    width={currentSlide.imageW}
-                    height={currentSlide.imageH}
-                    fetchPriority="high"
-                    className="aspect-[3/2] w-full object-cover"
-                  />
-                </div>
-                <img
-                  src={currentSlide.badgeSrc}
-                  alt=""
-                  aria-hidden="true"
-                  width={128}
-                  height={128}
-                  className="pointer-events-none absolute -right-2 -top-3 z-20 h-12 w-12 rotate-3 rounded-2xl shadow-lg sm:h-14 sm:w-14"
-                />
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Barra inferior de controles e indicadores de diapositivas */}
-        <div className="relative z-20 mx-auto mt-6 flex w-full max-w-[1440px] items-center justify-between gap-4 px-6 md:px-16 lg:px-20">
-          <div className="flex items-center gap-0.5 sm:gap-1">
+        {/* Barra inferior flotante: indicadores + acción rápida + controles */}
+        <div className="pointer-events-none relative z-20 mx-auto flex w-full max-w-[1440px] items-center justify-between gap-3 px-4 pb-4 md:px-16 md:pb-6 lg:px-20">
+          <div className="pointer-events-auto flex items-center gap-0.5 rounded-full bg-black/20 px-2.5 backdrop-blur-md sm:gap-1">
             {heroSlides.map((slide, idx) => (
               <button
                 key={slide.id}
@@ -337,27 +215,51 @@ export function HomePage() {
                 onClick={() => setActiveSlide(idx)}
                 aria-label={`Ir a diapositiva ${idx + 1}: ${slide.title}`}
                 aria-current={idx === activeSlide ? 'true' : undefined}
-                className="flex min-h-[44px] min-w-[22px] cursor-pointer items-center justify-center px-0.5 sm:min-w-[28px] sm:px-1"
+                className="flex min-h-[44px] min-w-[22px] cursor-pointer items-center justify-center px-0.5 sm:min-w-[26px]"
               >
                 <span
                   aria-hidden="true"
-                  className={`block h-2.5 rounded-full transition-all duration-300 ${
+                  className={`block h-2 rounded-full transition-all duration-300 ${
                     idx === activeSlide ? currentSlide.dotActiveClass : currentSlide.dotIdleClass
                   }`}
                 />
               </button>
             ))}
-            <span className="ml-1.5 whitespace-nowrap text-xs font-bold opacity-80 sm:ml-2">
+            <span
+              className={`ml-1.5 whitespace-nowrap text-xs font-bold ${
+                isLightSlide ? 'text-white' : 'text-white/90'
+              }`}
+            >
               0{activeSlide + 1} / 0{heroSlides.length}
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="pointer-events-auto hidden items-center gap-2.5 sm:flex">
+            <Link
+              to={currentSlide.to}
+              className={`inline-flex min-h-[44px] items-center gap-2 rounded-full px-5 text-xs font-black shadow-md transition-colors duration-200 ${currentSlide.ctaClass}`}
+            >
+              {currentSlide.ctaLabel}
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <a
+              href={currentSlide.waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={currentSlide.waAria}
+              className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 text-xs font-bold transition-colors duration-200 ${currentSlide.waPillClass}`}
+            >
+              <MessageCircle className="h-3.5 w-3.5" />
+              WhatsApp
+            </a>
+          </div>
+
+          <div className="pointer-events-auto flex items-center gap-1.5">
             <button
               type="button"
               onClick={goPrev}
               aria-label="Diapositiva anterior móvil"
-              className={`flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border transition-colors md:hidden ${currentSlide.controlClass}`}
+              className={`flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border backdrop-blur transition-colors md:hidden ${currentSlide.controlClass}`}
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -365,7 +267,7 @@ export function HomePage() {
               type="button"
               onClick={goNext}
               aria-label="Siguiente diapositiva móvil"
-              className={`flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border transition-colors md:hidden ${currentSlide.controlClass}`}
+              className={`flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border backdrop-blur transition-colors md:hidden ${currentSlide.controlClass}`}
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -373,7 +275,7 @@ export function HomePage() {
               type="button"
               onClick={() => setIsPaused((v) => !v)}
               aria-label={isPaused ? 'Reanudar diapositivas' : 'Pausar diapositivas'}
-              className={`flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border transition-colors ${currentSlide.controlClass}`}
+              className={`flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border backdrop-blur transition-colors ${currentSlide.controlClass}`}
             >
               {isPaused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
             </button>
