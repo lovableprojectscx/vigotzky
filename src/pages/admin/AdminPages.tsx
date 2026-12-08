@@ -573,7 +573,7 @@ export function AdminCursoFormPage() {
   const [startDateLabel, setStartDateLabel] = useState('');
   const [scheduleLabel, setScheduleLabel] = useState('');
   const [investmentAmount, setInvestmentAmount] = useState('180');
-  const [investmentLabel, setInvestmentLabel] = useState('S/ 180 regular');
+  const [investmentLabel, setInvestmentLabel] = useState('Consultar por WhatsApp');
   const [promoLabel, setPromoLabel] = useState('');
   const [certType, setCertType] = useState<'privada' | 'convenio_ayni'>('privada');
   const [certEntity, setCertEntity] = useState('');

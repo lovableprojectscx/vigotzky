@@ -206,10 +206,12 @@ describe('SEO/GEO @graph y consistencia del catálogo', () => {
     expect('price' in oliLd.offers).toBe(false);
 
     const nombLd = buildCourseJsonLd(nomb);
-    expect(nombLd.offers.price).toBe(180);
+    expect('price' in nombLd.offers).toBe(false);
+    expect(nombLd.offers.availability).toBe('https://schema.org/InStock');
     expect(Array.isArray(nombLd.teaches)).toBe(true);
     expect((nombLd.teaches as string[]).length).toBe(4);
     expect(INITIAL_PROGRAMS.every((c) => c.modules.length >= 2)).toBe(true);
+    expect(INITIAL_PROGRAMS.every((c) => c.investmentAmount === 0)).toBe(true);
   });
 
   it('asigna una portada .webp única a cada uno de los 9 programas del catálogo', () => {
