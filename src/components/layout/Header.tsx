@@ -9,7 +9,7 @@ const MAIN_NAV = [
   { to: '/escolares-coar', label: 'Escolares COAR' },
   { to: '/pre-unsch', label: 'Pre UNSCH' },
   { to: '/cursos', label: 'Cursos' },
-  { to: '/plana-docente', label: 'Plana Docente' },
+  { to: '/plana-docente', label: '12 Años' },
   { to: '/ingresantes', label: 'Ingresantes' },
 ];
 

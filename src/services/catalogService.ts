@@ -140,7 +140,7 @@ export async function fetchSiteSnapshot(): Promise<SiteSnapshot> {
         certType: row.cert_type as 'privada' | 'convenio_ayni',
         certLabel:
           row.cert_type === 'convenio_ayni' && row.cert_entity
-            ? `Convenio AYNI con ${row.cert_entity} (${row.hours}h)`
+            ? `Certificación oficial a nombre de la ${row.cert_entity} (${row.hours}h)`
             : CERT_BY_SLUG[row.slug] || `Constancia privada Vigotsky (${row.hours}h)`,
         waChannel,
         isFeatured: row.is_featured,

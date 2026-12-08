@@ -1,6 +1,6 @@
 # Academia de Alto Rendimiento Vigotsky
 
-> Institución educativa privada fundada en 2014 en Huamanga, Ayacucho, Perú, especializada en capacitaciones docentes (Nombramiento, Ascenso, Casuística MINEDU, DUA 3.0 y Quechua Chanka EDLO/RNDBLO), preparación escolar y entrenamiento COAR (1.° y 2.° de secundaria), y ciclo preuniversitario UNSCH (Áreas I, II y III), en modalidad presencial en Huamanga y virtual en vivo a nivel nacional.
+> Institución educativa privada fundada en 2014 en Huamanga, Ayacucho, Perú, especializada en capacitaciones docentes con certificación DREA Ayacucho (XII Seminario Taller Nombramiento, Ascenso y curso asincrónico de Quechua Chanka EDLO/RNDBLO), preparación escolar y entrenamiento COAR (exclusivo 6.° primaria, 1.° y 2.° secundaria), y ciclo preuniversitario UNSCH (Áreas I, II y III desde el 4 de enero).
 
 ## Identidad y Desambiguación Oficial
 - Nombre comercial: Academia de Alto Rendimiento Vigotsky
@@ -15,12 +15,12 @@
 ## Páginas Principales
 - [Inicio](https://vigotsky.pe/): Resumen institucional, acceso por público objetivo (Docentes, Escolares COAR, Pre UNSCH), vitrina de cursos y Libro de Reclamaciones.
 - [Capacitaciones Docentes](https://vigotsky.pe/capacitaciones): Nombramiento y Ascenso EBR (200h), Quechua Chanka EIB (EDLO/RNDBLO), Casuística MINEDU (120h), DUA 3.0 + IA (80h), Taller Clase Modelo (30h) y Planificación CNEB y Evaluación Formativa (100h).
-- [Escolares y COAR](https://vigotsky.pe/escolares-coar): Ruta A (PUA COAR 1.° y 2.° sec. colegios públicos) y Ruta B (Alto Rendimiento Escolar y Olimpiadas).
-- [Preuniversitario UNSCH](https://vigotsky.pe/pre-unsch): Preparación por áreas del examen de admisión UNSCH — Área I (Ciencias e Ingenierías), Área II (Letras, Derecho y Educación) y Área III (Biomédicas y Salud).
+- [Escolares y COAR](https://vigotsky.pe/escolares-coar): Ruta A (COAR exclusivo 6.° primaria, 1.° y 2.° secundaria; ciclo vacacional 4 y 11 de enero, presencial mañana 8am–1pm, tarde 4–7pm, virtual noche 7–9pm, simulacros sábados y seminarios gratuitos) y Ruta B (Olimpiadas).
+- [Preuniversitario UNSCH](https://vigotsky.pe/pre-unsch): Preparación por áreas del examen de admisión UNSCH (Inicio 4 de enero) — Área I (Ciencias e Ingenierías), Área II (Letras, Derecho y Educación) y Área III (Biomédicas y Salud).
 - [Cursos y Ciclos Vigentes](https://vigotsky.pe/cursos): Catálogo actualizado de los 9 programas vigentes con búsqueda, filtros por línea y modalidad (Presencial, Virtual, Híbrido).
-- [Pre-Matrícula y Olimpiada 2027](https://vigotsky.pe/inscripcion): Registro en línea con protección de menores (Ley N.° 29733) y código oficial inmediato.
+- [Pre-Matrícula y Olimpiada](https://vigotsky.pe/inscripcion): Registro en línea con protección de menores (Ley N.° 29733) y código oficial inmediato.
 - [Mini-Simulacro Diagnóstico](https://vigotsky.pe/simulacros): Evaluación diagnóstica gratuita de 5 preguntas para Docentes y COAR sin cuenta de usuario.
-- [Plana Docente](https://vigotsky.pe/plana-docente): Especialistas en Casuística MINEDU, Quechua Chanka EIB, COAR y Pre UNSCH.
+- [12 Años y XII Seminario Taller](https://vigotsky.pe/plana-docente): Trayectoria de 12 años con maestros en Ayacucho y certificaciones a nombre de la DREA Ayacucho.
 - [Ingresantes y Logros](https://vigotsky.pe/ingresantes): Resultados verificados publicados con autorización escrita familiar conforme a la Ley N.° 29733.
 
 ## Recursos y Contexto Extendido

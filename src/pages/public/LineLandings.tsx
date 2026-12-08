@@ -124,7 +124,7 @@ export function EscolaresCoarPage() {
     <div className="bg-[#F4F7FB] pb-16">
       <SeoHead
         title="Preparación Escolar COAR y Olimpiadas | Vigotsky Ayacucho"
-        description="Preparación para 1.° y 2.° de secundaria (colegios públicos) rumbo al COAR Ayacucho y olimpiadas escolares ONEM/CONAMAT."
+        description="Preparación exclusiva para 6.° de primaria, 1.° y 2.° de secundaria rumbo al COAR Ayacucho. Ciclo vacacional desde el 4 y 11 de enero, simulacros sábados y seminarios gratuitos."
         canonicalPath="/escolares-coar"
         jsonLd={jsonLd}
       />
@@ -132,11 +132,15 @@ export function EscolaresCoarPage() {
         <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-8">
             <p className="text-[11px] font-bold uppercase tracking-widest text-blue-200">
-              Escolares 1.° y 2.° Sec. • COAR y Olimpiadas
+              Exclusivo 6.° Primaria, 1.° y 2.° Sec. • Inicio 4 y 11 de Enero
             </p>
             <h1 className="font-display text-3xl font-black tracking-tight sm:text-4xl">
               Preparación Escolar y COAR
             </h1>
+            <p className="max-w-2xl text-xs leading-relaxed text-blue-100 sm:text-sm">
+              Ciclo Vacacional: presencial mañana (8:00 a. m. – 1:00 p. m.) o tarde (4:00 – 7:00 p. m.) y virtual noche
+              (7:00 – 9:00 p. m.). Incluye simulacros los sábados y seminarios gratuitos.
+            </p>
             <div className="flex flex-wrap gap-3 pt-1">
               <Link
                 to="/simulacros?modo=coar"
@@ -175,9 +179,12 @@ export function EscolaresCoarPage() {
       <section className="mx-auto grid max-w-[1440px] grid-cols-1 gap-6 px-6 pt-10 md:grid-cols-2 lg:px-14">
         <article className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#0052FF]">Ruta A</span>
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#0052FF]">Ruta A • Vacacional 4 y 11 de Enero</span>
             <h2 className="mt-1 text-xl font-extrabold text-[#051638]">Preparación Integral COAR</h2>
-            <p className="mt-2 text-sm text-slate-600">Colegios públicos (1.° y 2.° de secundaria), simulacros PUA y Fase II.</p>
+            <p className="mt-2 text-sm text-slate-600">
+              Exclusivo 6.° de primaria, 1.° y 2.° de secundaria. Turnos presencial mañana (8:00 a. m.–1:00 p. m.),
+              tarde (4:00–7:00 p. m.) y virtual noche (7:00–9:00 p. m.). Precio por consultar.
+            </p>
           </div>
           <div className="mt-5 flex flex-wrap gap-4 border-t border-slate-100 pt-3">
             <Link to="/cursos/preparacion-integral-coar" className="inline-flex min-h-[44px] items-center rounded-lg text-xs font-bold text-[#0052FF] hover:underline">
@@ -265,11 +272,15 @@ export function PreUnschPage() {
         <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-8">
             <p className="text-[11px] font-bold uppercase tracking-widest text-[#0052FF]">
-              Preuniversitario UNSCH • Huamanga
+              Preuniversitario UNSCH • Inicia 4 de Enero • Huamanga
             </p>
             <h1 className="font-display text-3xl font-black tracking-tight sm:text-4xl">
               Ciclo Preuniversitario UNSCH
             </h1>
+            <p className="max-w-2xl text-xs leading-relaxed text-slate-600 sm:text-sm">
+              Inicio oficial 4 de enero en Jr. 28 de Julio 178. Incluye simulacros presenciales los sábados, seminarios
+              gratuitos y preparación por áreas I, II y III.
+            </p>
             <div className="flex flex-wrap gap-3 pt-1">
               <Link
                 to="/inscripcion?tipo=ciclo&slug=ciclo-preuniversitario-unsch"
@@ -327,49 +338,47 @@ export function PreUnschPage() {
 }
 
 export function PlanaDocentePage() {
-  const [filter, setFilter] = useState('Todos');
   const { settings } = useSiteData();
-  const team = [
+  const milestones = [
     {
-      area: 'Docentes MINEDU',
-      name: 'Casuística Pedagógica MINEDU',
-      desc: 'Especialistas Inicial, Primaria y Secundaria en rúbricas CNEB y retroalimentación.',
+      area: 'XII Seminario Taller • 12 Años',
+      name: 'Maestros de Ayacucho desde 2014',
+      desc: 'Decimosegundo Seminario Taller consecutivo formando docentes para Nombramiento, Ascenso y Etapa Descentralizada con certificación DREA Ayacucho.',
       img: '/assets/docente_joven_cutout.webp',
-      courseSlug: '/cursos/casuistica-pedagogica-minedu',
+      courseSlug: '/cursos/nombramiento-ebr-2027',
     },
     {
-      area: 'Quechua Chanka',
-      name: 'Quechua Chanka EIB',
-      desc: 'Formadores normalizados en 3 vocales, escritura sin préstamos y examen oral EDLO / RNDBLO.',
+      area: 'Modalidad Asincrónica',
+      name: 'Quechua Chanka EIB (EDLO / RNDBLO)',
+      desc: 'Curso asincrónico activo con acceso inmediato a clases grabadas y certificación oficial a nombre de la DREA Ayacucho.',
       img: '/assets/docente_quechua_cutout.webp',
       courseSlug: '/cursos/quechua-chanka-eib',
     },
     {
-      area: 'COAR & Olimpiadas',
-      name: 'Razonamiento y Olimpiadas',
-      desc: 'Entrenamiento competitivo ONEM, CONAMAT, PUA COAR y dinámica grupal Fase II.',
+      area: 'Certificaciones DREA Ayacucho',
+      name: 'Respaldo Regional Vigente',
+      desc: 'Las capacitaciones y seminarios taller de Academia Vigotsky cuentan con certificación oficial a nombre de la DREA Ayacucho.',
       img: '/assets/alumna_coar_cutout.webp',
-      courseSlug: '/cursos/preparacion-integral-coar',
+      courseSlug: '/capacitaciones',
     },
     {
-      area: 'Pre UNSCH',
-      name: 'Ciencias, Letras y Áreas UNSCH',
-      desc: 'Plana especialista Áreas I, II y III con simulacros cronometrados 100 + 20 preguntas.',
+      area: 'Ciclos Vacacionales desde Enero',
+      name: 'COAR y Preuniversitario UNSCH',
+      desc: 'Simulacros presenciales los sábados y seminarios gratuitos para escolares (6.° prim., 1.° y 2.° sec.) y postulantes UNSCH.',
       img: '/assets/postulantes_unsch_cutout.webp',
-      courseSlug: '/cursos/ciclo-preuniversitario-unsch',
+      courseSlug: '/escolares-coar',
     },
   ];
-  const visible = filter === 'Todos' ? team : team.filter((t) => t.area === filter);
   const jsonLd = useMemo(
     () =>
       buildGraphJsonLd([
         buildBreadcrumbJsonLd([
           { name: 'Inicio', path: '/' },
-          { name: 'Plana Docente', path: '/plana-docente' },
+          { name: '12 Años Vigotsky', path: '/plana-docente' },
         ]),
         buildItemListJsonLd(
-          'Especialidades Plana Docente Vigotsky',
-          team.map((t) => ({ name: t.name, path: t.courseSlug })),
+          'XII Seminario Taller y Trayectoria Vigotsky (12 años)',
+          milestones.map((m) => ({ name: m.name, path: m.courseSlug })),
         ),
       ]),
     [],
@@ -378,39 +387,28 @@ export function PlanaDocentePage() {
   return (
     <div className="bg-[#F4F7FB] pb-16">
       <SeoHead
-        title="Plana Docente Especialista | Academia Vigotsky Ayacucho"
-        description="Especialistas en capacitación docente MINEDU, Quechua Chanka EIB, COAR y Preuniversitario UNSCH en Huamanga."
+        title="12 Años y XII Seminario Taller | Academia Vigotsky Ayacucho"
+        description="12 años de trayectoria en Ayacucho con maestros que pasaron por el XII Seminario Taller y certificaciones a nombre de la DREA Ayacucho."
         canonicalPath="/plana-docente"
         jsonLd={jsonLd}
       />
       <section className="border-b border-slate-200 bg-white px-6 py-10 lg:px-14">
         <div className="mx-auto max-w-[1440px]">
-          <p className="text-[11px] font-bold uppercase tracking-widest text-[#0052FF]">Equipo Académico</p>
-          <h1 className="mt-1 font-display text-3xl font-black tracking-tight text-[#051638]">
-            Plana Docente Especialista en Ayacucho: MINEDU, COAR y UNSCH
-          </h1>
-          <p className="mt-2 text-sm text-slate-600">
-            Dirección y Coordinación Académica: <strong>Prof. Jorge Espinoza</strong> • Sede única Huamanga desde 2014.
+          <p className="text-[11px] font-bold uppercase tracking-widest text-[#0052FF]">
+            Trayectoria desde 2014 • XII Seminario Taller
           </p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {['Todos', 'Docentes MINEDU', 'Quechua Chanka', 'COAR & Olimpiadas', 'Pre UNSCH'].map((f) => (
-              <button
-                key={f}
-                type="button"
-                onClick={() => setFilter(f)}
-                className={`min-h-[44px] cursor-pointer rounded-full px-4 text-xs font-bold transition-colors ${
-                  filter === f ? 'bg-[#051638] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                }`}
-              >
-                {f}
-              </button>
-            ))}
-          </div>
+          <h1 className="mt-1 font-display text-3xl font-black tracking-tight text-[#051638]">
+            12 Años con Maestros del Seminario Taller en Ayacucho
+          </h1>
+          <p className="mt-2 max-w-3xl text-sm text-slate-600">
+            Dirección y Coordinación Académica: <strong>Prof. Jorge Espinoza</strong>. Sede única en Huamanga con{' '}
+            <strong>certificaciones a nombre de la DREA Ayacucho</strong>.
+          </p>
         </div>
       </section>
 
       <section className="mx-auto grid max-w-[1440px] grid-cols-1 gap-6 px-6 pt-8 md:grid-cols-2 lg:px-14">
-        {visible.map((t) => (
+        {milestones.map((t) => (
           <article key={t.name} className="flex items-center gap-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
             <div className="hidden h-24 w-24 shrink-0 items-end justify-center overflow-hidden rounded-2xl bg-[#F4F7FB] pt-2 sm:flex">
               <img src={t.img} alt={t.name} width={192} height={192} loading="lazy" className="h-full w-auto object-contain object-bottom" />
@@ -420,7 +418,7 @@ export function PlanaDocentePage() {
               <h2 className="mt-1 text-lg font-extrabold text-[#051638]">{t.name}</h2>
               <p className="mt-1 text-sm text-slate-600">{t.desc}</p>
               <Link to={t.courseSlug} className="mt-2 inline-flex min-h-[44px] items-center text-xs font-bold text-[#0052FF] hover:underline">
-                Ver programa asignado →
+                Ver detalles →
               </Link>
             </div>
           </article>
@@ -430,10 +428,10 @@ export function PlanaDocentePage() {
       <section className="mx-auto max-w-[1440px] px-6 pt-8 lg:px-14">
         <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 sm:flex-row sm:items-center">
           <p className="text-xs leading-relaxed text-slate-600">
-            La nómina detallada de docentes por especialidad se actualiza antes del inicio de cada ciclo vigente.
+            Consulta sobre el XII Seminario Taller, capacitaciones docentes y certificaciones DREA Ayacucho directamente por WhatsApp.
           </p>
           <a
-            href={`https://wa.me/${settings.waDocentes}?text=${encodeURIComponent('Hola Vigotsky, consulto por horarios y plana docente.')}`}
+            href={`https://wa.me/${settings.waDocentes}?text=${encodeURIComponent('Hola Vigotsky, consulto sobre el XII Seminario Taller y certificaciones DREA Ayacucho.')}`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex min-h-[44px] shrink-0 items-center rounded-full border border-[#15803D]/30 bg-emerald-50/70 px-5 text-xs font-bold text-[#15803D] transition-colors hover:bg-[#15803D] hover:text-white"

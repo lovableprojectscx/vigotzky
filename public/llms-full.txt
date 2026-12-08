@@ -21,15 +21,15 @@
 
 | # | Slug / URL (`/cursos/[slug]`) | Programa | Categoría | Modalidad | Carga / Inversión | WhatsApp |
 | :-: | :--- | :--- | :--- | :--- | :--- | :--- |
-| **1** | `nombramiento-ebr-2027` | Nombramiento y Ascenso EBR 2027 | Docentes | Híbrido | 200h • S/ 180 regular (S/ 150 pronto pago) | `+51 999 212 454` |
-| **2** | `quechua-chanka-eib` | Quechua Chanka EIB (EDLO / RNDBLO) | Docentes EIB | Virtual en vivo | 120h • S/ 140 regular | `+51 999 212 454` |
-| **3** | `casuistica-pedagogica-minedu` | Casuística Pedagógica MINEDU | Docentes | Híbrido | 120h • S/ 120 regular | `+51 999 212 454` |
-| **4** | `dua-ia-educativa` | DUA 3.0 e Inteligencia Artificial | Docentes | Virtual en vivo | 80h • S/ 95 taller completo | `+51 999 212 454` |
-| **5** | `taller-clase-modelo` | Taller Presencial de Clase Modelo | Docentes | Presencial Huamanga | 30h • S/ 110 taller práctico | `+51 999 212 454` |
-| **6** | `planificacion-cneb-evaluacion` | Planificación CNEB y Evaluación Formativa | Docentes | Híbrido | 100h • S/ 120 regular | `+51 999 212 454` |
-| **7** | `preparacion-integral-coar` | Preparación Escolar y COAR | Escolares COAR | Híbrido | 180h • S/ 220 por ciclo | `+51 927 145 041` |
-| **8** | `ciclo-preuniversitario-unsch` | Ciclo Preuniversitario UNSCH | Pre UNSCH | Híbrido | 240h • S/ 250 mensual (Lanzamiento) | `+51 927 145 041` |
-| **9** | `olimpiada-regional-vigotsky` | Olimpiada Regional Vigotsky 2027 | Olimpiadas | Presencial Huamanga | Ver bases de participación 2027 | `+51 927 145 041` |
+| **1** | `nombramiento-ebr-2027` | Nombramiento y Ascenso EBR 2027 — XII Seminario Taller | Docentes | Híbrido | Certificación DREA Ayacucho (horas por confirmar) | `+51 999 212 454` |
+| **2** | `quechua-chanka-eib` | Quechua Chanka EIB (EDLO / RNDBLO) | Docentes EIB | Virtual asincrónico (clases grabadas) | Certificación DREA Ayacucho | `+51 999 212 454` |
+| **3** | `casuistica-pedagogica-minedu` | Casuística Pedagógica MINEDU | Docentes | Híbrido | Certificación DREA Ayacucho | `+51 999 212 454` |
+| **4** | `dua-ia-educativa` | DUA 3.0 e Inteligencia Artificial | Docentes | Virtual en vivo | Certificación DREA Ayacucho | `+51 999 212 454` |
+| **5** | `taller-clase-modelo` | Taller Presencial de Clase Modelo | Docentes | Presencial Huamanga | Certificación DREA Ayacucho | `+51 999 212 454` |
+| **6** | `planificacion-cneb-evaluacion` | Planificación CNEB y Evaluación Formativa | Docentes | Híbrido | Certificación DREA Ayacucho | `+51 999 212 454` |
+| **7** | `preparacion-integral-coar` | Preparación Escolar y COAR | Escolares COAR | Presencial / Virtual noche | Vacacional 4 y 11 ene (8–1pm, 4–7pm, 7–9pm) • Precio por consultar | `+51 927 145 041` |
+| **8** | `ciclo-preuniversitario-unsch` | Ciclo Preuniversitario UNSCH | Pre UNSCH | Híbrido | Inicio 4 de enero • Precio por consultar | `+51 927 145 041` |
+| **9** | `olimpiada-regional-vigotsky` | Olimpiada Regional Vigotsky | Olimpiadas | Presencial Huamanga | Edición reciente realizada — Próxima convocatoria | `+51 927 145 041` |
 
 ---
 
@@ -38,4 +38,4 @@
 - **UNSCH Área II (Letras, Derecho y Educación):** Derecho, Ciencias de la Comunicación, Antropología, Arqueología e Historia, Trabajo Social y Educación.
 - **UNSCH Área III (Biomédicas y Salud):** Medicina Humana, Enfermería, Obstetricia, Farmacia y Bioquímica, Veterinaria y Biología.
 - **Calificación referencial UNSCH:** 100 preguntas de conocimientos (900 pts) + 20 aptitudinal (100 pts) = 1,000 pts (mínimo referencial 450 pts).
-- **COAR Ayacucho PUA MINEDU:** Ruta A (1.° y 2.° de secundaria colegios públicos) y Ruta B (Alto Rendimiento y Olimpiadas).
+- **COAR Ayacucho PUA MINEDU:** Ruta A (exclusivo 6.° de primaria, 1.° y 2.° de secundaria — vacacional 4 y 11 de enero, turnos 8am–1pm / 4–7pm presencial y 7–9pm virtual, simulacros sábados y seminarios gratuitos) y Ruta B (Olimpiadas).
